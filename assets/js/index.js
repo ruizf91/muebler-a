@@ -3,11 +3,9 @@ function renderizarPropiedades(propiedades, contenedorId, limite = propiedades.l
     if (!contenedor) return;
 
     let html = '';
-    // Usamos el límite para mostrar 3 en index o todas en las otras páginas [cite: 186]
     for (let i = 0; i < limite; i++) {
         const p = propiedades[i];
         
-        // Lógica condicional para iconos y mensajes [cite: 151, 184]
         const smokeIcon = p.smoke ? 'fas fa-smoking text-success' : 'fas fa-smoking-ban text-danger';
         const smokeText = p.smoke ? 'Permitido fumar' : 'No se permite fumar';
         
@@ -34,13 +32,10 @@ function renderizarPropiedades(propiedades, contenedorId, limite = propiedades.l
     contenedor.innerHTML = html;
 }
 
-// Ejecutar según la página actual
 document.addEventListener('DOMContentLoaded', () => {
-    // Si estamos en index, limitamos a 3 [cite: 92, 186]
     renderizarPropiedades(propiedades_venta, 'venta-container', 3);
     renderizarPropiedades(propiedades_alquiler, 'alquiler-container', 3);
     
-    // En las páginas específicas, mostramos todas
     renderizarPropiedades(propiedades_venta, 'venta-full-container');
     renderizarPropiedades(propiedades_alquiler, 'alquiler-full-container');
 });
